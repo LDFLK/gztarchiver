@@ -92,7 +92,7 @@ def run_v2_pipeline(args, config, user_input_kind):
             "next-action": token,
         }
         date_from, date_to = _build_date_range(user_input_kind)
-        page_size = 100
+        page_size = v2_config.get("page_size", 100)
         collected = []
         current_page = 1
 
