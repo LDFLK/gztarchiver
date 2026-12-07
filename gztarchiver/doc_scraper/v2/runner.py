@@ -66,7 +66,7 @@ def run_v2_pipeline(args, config, user_input_kind):
                 raise ValueError(f"Invalid --month {month}: must be 1–12")
             last_day = calendar.monthrange(year, month)[1]
             return f"{year}-{month:02d}-01", f"{year}-{month:02d}-{last_day:02d}"
-        else:  # year-month-day-lang
+        elif user_input_kind == "year-month-day-lang":
             day = int(args.day)
             month = int(args.month)
             try:
@@ -74,6 +74,8 @@ def run_v2_pipeline(args, config, user_input_kind):
             except ValueError as e:
                 raise ValueError(f"Invalid date --year {year} --month {month} --day {day}: {e}") from e
             return f"{year}-{month:02d}-{day:02d}", f"{year}-{month:02d}-{day:02d}"
+        else:
+            raise ValueError(f"Invalid user_input_kind: {user_input_kind!r}")
 
     def _fetch_all_matching() -> list:
         """
